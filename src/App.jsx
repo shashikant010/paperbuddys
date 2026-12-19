@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import SuperAdminLogin from './SuperAdminLogin';
 import SuperAdminDashboard from './SuperAdminDashboard';
+import Pricing from './Pricing';
 
 // --- IMAGE IMPORTS ---
 import appLogo from './assets/app_logo.png';
@@ -205,15 +206,33 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
                   <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-500 transition-all group-hover:w-full rounded-full"></span>
                 </button>
               ))}
+
+              <Link 
+                to="/pricing"
+                className={`font-semibold text-sm transition-colors relative group ${
+                  location.pathname === '/pricing' 
+                    ? (isDarkMode ? 'text-blue-400' : 'text-blue-600') 
+                    : (isDarkMode ? 'text-slate-300 hover:text-blue-400' : 'text-slate-600 hover:text-blue-600')
+                }`}
+              >
+                Pricing
+                <span className={`absolute -bottom-1 left-0 h-0.5 bg-blue-500 transition-all rounded-full ${
+                  location.pathname === '/pricing' ? 'w-full' : 'w-0 group-hover:w-full'
+                }`}></span>
+              </Link>
+
               <Link 
                 to="/team"
-                className={`font-semibold text-sm transition-colors ${
+                className={`font-semibold text-sm transition-colors relative group ${
                   location.pathname === '/team' 
                     ? (isDarkMode ? 'text-blue-400' : 'text-blue-600') 
                     : (isDarkMode ? 'text-slate-300 hover:text-blue-400' : 'text-slate-600 hover:text-blue-600')
                 }`}
               >
                 Our Team
+                <span className={`absolute -bottom-1 left-0 h-0.5 bg-blue-500 transition-all rounded-full ${
+                  location.pathname === '/team' ? 'w-full' : 'w-0 group-hover:w-full'
+                }`}></span>
               </Link>
               
               <div className="w-px h-6 bg-slate-300 dark:bg-slate-700 mx-2"></div>
@@ -258,9 +277,19 @@ const Navbar = ({ isDarkMode, toggleTheme }) => {
                    {item}
                  </button>
                ))}
+               <Link to="/pricing" onClick={() => setIsOpen(false)} 
+                 className={`block w-full text-left px-4 py-3 rounded-xl font-semibold ${
+                   location.pathname === '/pricing'
+                     ? (isDarkMode ? 'bg-slate-800 text-blue-400' : 'bg-blue-50 text-blue-600')
+                     : (isDarkMode ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-600 hover:bg-slate-50')
+                 }`}>
+                 Pricing
+               </Link>
                <Link to="/team" onClick={() => setIsOpen(false)} 
                  className={`block w-full text-left px-4 py-3 rounded-xl font-semibold ${
-                   isDarkMode ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-600 hover:bg-slate-50'
+                   location.pathname === '/team'
+                     ? (isDarkMode ? 'bg-slate-800 text-blue-400' : 'bg-blue-50 text-blue-600')
+                     : (isDarkMode ? 'text-slate-300 hover:bg-slate-800' : 'text-slate-600 hover:bg-slate-50')
                  }`}>
                  Our Team
                </Link>
@@ -908,52 +937,7 @@ const RefundsCancellationsPage = ({ isDarkMode }) => {
   );
 };
 
-const PricingProductsPage = ({ isDarkMode }) => {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
-  return (
-    <div className={`min-h-screen pt-32 pb-24 ${isDarkMode ? 'text-slate-300' : 'text-slate-700'}`}>
-      <div className="max-w-4xl mx-auto px-6">
-        <div className="flex justify-center mb-6">
-          <div className="p-4 rounded-2xl bg-green-500/10 text-green-500">
-            <CreditCard size={48} />
-          </div>
-        </div>
-        <h1 className={`text-4xl md:text-5xl font-black text-center mb-4 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-          Pricing & Products
-        </h1>
-        <p className="text-center font-bold mb-12">Clear and transparent pricing for educational institutions.</p>
-        
-        <div className={`p-10 rounded-[2rem] border ${isDarkMode ? 'bg-slate-800/50 border-slate-700' : 'bg-white border-slate-200 shadow-xl'}`}>
-          
-          <div className="mb-12">
-             <h2 className={`text-3xl font-black mb-4 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>Our Services (The Ecosystem)</h2>
-             <p className="font-medium mb-6">PaperBuddy provides a complete suite of interconnected applications designed to manage all aspects of school or university administration.</p>
-             <div className="grid md:grid-cols-2 gap-4 font-medium">
-               <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>✔️ Admin / Dashboard Portal</div>
-               <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>✔️ Teacher Android App</div>
-               <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>✔️ Student Android App</div>
-               <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>✔️ Driver / Transport App</div>
-               <div className={`p-4 rounded-xl border ${isDarkMode ? 'bg-slate-900 border-slate-700' : 'bg-slate-50 border-slate-200'}`}>✔️ Office / Hybrid File System</div>
-             </div>
-          </div>
 
-          <div className={`text-center p-10 rounded-[2rem] bg-gradient-to-br ${isDarkMode ? 'from-blue-900 to-slate-900 border border-slate-700' : 'from-blue-50 to-indigo-50 border border-blue-100'}`}>
-            <h3 className={`text-2xl font-black mb-2 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>Standard Plan</h3>
-            <p className="font-medium mb-6 opacity-80">Access to all 5 products included.</p>
-            <div className="text-5xl font-black text-blue-600 dark:text-blue-400 mb-2">
-              ₹10 INR
-            </div>
-            <p className="font-bold text-lg mb-8">10 rs per students / month</p>
-            <p className="text-sm font-medium opacity-70">
-              Pricing is stated exclusively in Indian Rupees (INR). Fees are calculated based on active student strength recorded in the Admin Dashboard.
-            </p>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  );
-};
 
 const AccountDeletionPage = ({ isDarkMode }) => {
   const [email, setEmail] = useState('');
@@ -1038,13 +1022,13 @@ function App() {
             <Route path="/privacy" element={<PrivacyPolicyPage isDarkMode={isDarkMode} />} />
             <Route path="/terms" element={<TermsConditionsPage isDarkMode={isDarkMode} />} />
             <Route path="/refunds" element={<RefundsCancellationsPage isDarkMode={isDarkMode} />} />
-            <Route path="/pricing" element={<PricingProductsPage isDarkMode={isDarkMode} />} />
+            <Route path="/pricing" element={<Pricing isDarkMode={isDarkMode} />} />
             <Route path="/account-deletion" element={<AccountDeletionPage isDarkMode={isDarkMode} />} />
             <Route path="/super-admin" element={<SuperAdminLogin isDarkMode={isDarkMode} />} />
             <Route 
-  path="/super-admin/dashboard" 
-  element={<SuperAdminDashboard isDarkMode={isDarkMode} />} 
-/>
+              path="/super-admin/dashboard" 
+              element={<SuperAdminDashboard isDarkMode={isDarkMode} />} 
+            />
           </Routes>
         </AnimatePresence>
         <Footer isDarkMode={isDarkMode} />
