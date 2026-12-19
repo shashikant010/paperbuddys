@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 
 // --- CONFIGURATION ---
-const CONTACT_EMAIL = "support@paperbuddy.in";
+const CONTACT_EMAIL = "hr@paperbuddy.in";
 const CONTACT_PHONE = "+91 97182 03533";
 const WHATSAPP_NUMBER = "919718203533";
 
